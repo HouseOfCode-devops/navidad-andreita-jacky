@@ -1,0 +1,246 @@
+/*
+VOICE: cercana y de corazón, como una tarjeta hecha a mano por las organizadoras
+IDEA: un scrapbook navideño: papel, polaroid con cinta, carta, etiquetas de regalo y libretita
+PICTURE: la foto real de Jacky y Andreita en polaroid, con lucecitas colgando arriba
+COLOUR and TYPE: papel cálido, rojo navidad, verde pino y dorado; Caveat (a mano) + Nunito
+LAYOUT: portada con foto, carta + recuerdo, etiquetas colgando, libreta, sobre para donar, pie
+*/
+
+/* colores: es una tarjeta de papel, así que se ve igual en modo claro y oscuro */
+:root {
+  color-scheme: light;
+  --papel: #f7f0e3;
+  --tinta: #2b2a24;
+  --rojo: #c1121f;
+  --verde: #1d6b4f;
+  --dorado: #e9b949;
+  --kraft: #d9bf94;
+  /* textura de papel hecha con svg (sin imágenes externas) */
+  --grano: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.3 0 0 0 0 0.2 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+
+body {
+  margin: 0;
+  background: var(--grano), var(--papel);
+  color: var(--tinta);
+  font: 18px/1.65 "Nunito", system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+h1, h2 { line-height: 1.1; text-wrap: balance; margin: 0 0 .4em; }
+h1 { font-family: "Nunito", sans-serif; font-weight: 800; font-size: clamp(36px, 5.2vw, 58px); letter-spacing: -.02em; }
+h2 { font-size: clamp(40px, 5vw, 56px); }
+
+/* letra escrita a mano */
+.mano { font-family: "Caveat", cursive; font-weight: 700; }
+
+/* botones */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: 12px 30px; border: 0; border-radius: 14px;
+  font: 800 17px "Nunito", sans-serif; text-decoration: none; cursor: pointer;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, .25); transition: transform .15s, box-shadow .15s;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 6px 0 rgba(0, 0, 0, .25); }
+.btn:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0, 0, 0, .25); }
+.btn:focus-visible, a:focus-visible { outline: 3px dashed var(--rojo); outline-offset: 4px; }
+.btn-rojo { background: var(--rojo); color: #fff; }
+.btn-verde { background: var(--verde); color: #fff; }
+.btn-chico { min-height: 44px; padding: 8px 18px; font-size: 15px; }
+
+/* encabezado */
+.top {
+  position: sticky; top: 0; z-index: 30;
+  display: flex; align-items: center; gap: 22px;
+  padding: 10px max(5vw, 16px);
+  background: var(--grano), rgba(247, 240, 227, .94);
+  border-bottom: 2px dashed rgba(43, 42, 36, .15);
+}
+.logo { margin-right: auto; font: 700 30px "Caveat", cursive; color: var(--tinta); text-decoration: none; white-space: nowrap; }
+.logo span { color: var(--rojo); }
+.menu { display: flex; gap: 22px; }
+.menu a { color: var(--tinta); text-decoration: none; font-weight: 600; }
+.menu a:hover { color: var(--rojo); }
+
+/* portada */
+.hero { position: relative; padding: 70px max(5vw, 16px) 80px; }
+.lucecitas { position: absolute; top: 0; left: 0; width: 100%; height: 70px; }
+.focos ellipse { animation: brillo 2s ease-in-out infinite; }
+.focos ellipse:nth-child(2n) { animation-delay: .7s; }
+.focos ellipse:nth-child(3n) { animation-delay: 1.3s; }
+@keyframes brillo { 50% { opacity: .45; } }
+
+.hero-contenido {
+  max-width: 1150px; margin: 0 auto;
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 56px; align-items: center;
+}
+.hero-texto { position: relative; }
+.saludo { font-size: 32px; color: var(--rojo); margin: 0 0 6px; transform: rotate(-2deg); display: inline-block; }
+.intro { font-size: 20px; max-width: 32em; }
+.acciones { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 26px; }
+.enlace { color: var(--verde); font-weight: 800; }
+.flecha { position: absolute; left: 190px; bottom: -66px; width: 110px; transform: rotate(160deg); }
+
+/* subrayado como de marcador */
+.subrayado {
+  background: linear-gradient(transparent 62%, rgba(233, 185, 73, .65) 62%, rgba(233, 185, 73, .65) 92%, transparent 92%);
+  padding: 0 4px;
+}
+
+/* foto polaroid */
+.polaroid {
+  position: relative; margin: 0; justify-self: center;
+  background: #fff; padding: 16px 16px 10px; max-width: 480px;
+  transform: rotate(3deg);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .1), 0 20px 40px rgba(60, 40, 20, .22);
+}
+.polaroid img { display: block; width: 100%; height: auto; aspect-ratio: 740 / 530; object-fit: cover; }
+.polaroid figcaption { font-size: 28px; text-align: center; padding: 10px 0 4px; }
+.cinta {
+  position: absolute; top: -16px; left: 50%; width: 130px; height: 34px;
+  transform: translateX(-50%) rotate(-4deg);
+  background: rgba(233, 185, 73, .55); border-left: 2px dotted rgba(255, 255, 255, .6); border-right: 2px dotted rgba(255, 255, 255, .6);
+}
+.cinta-roja { background: rgba(193, 18, 31, .35); }
+.sello {
+  position: absolute; left: -24px; top: -24px;
+  width: 96px; height: 96px; border-radius: 50%;
+  display: grid; place-content: center; text-align: center;
+  background: var(--verde); color: #fff; border: 3px dashed rgba(255, 255, 255, .6);
+  outline: 4px solid var(--verde);
+  font: 800 34px/1 "Nunito", sans-serif; transform: rotate(-12deg);
+}
+.sello small { font-size: 14px; }
+
+/* secciones */
+.seccion { padding: clamp(50px, 7vw, 90px) max(5vw, 16px); }
+
+/* carta con renglones */
+#carta { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 40px; max-width: 1150px; margin: 0 auto; align-items: start; }
+.carta {
+  position: relative; padding: 40px 40px 34px 64px; background: #fffdf8;
+  background-image: repeating-linear-gradient(transparent 0 33px, rgba(42, 157, 143, .22) 33px 34px);
+  background-position: 0 22px;
+  box-shadow: 0 16px 32px rgba(60, 40, 20, .15); transform: rotate(-1deg);
+  font: 600 25px/34px "Caveat", cursive;
+}
+.carta::before { content: ""; position: absolute; top: 0; bottom: 0; left: 44px; width: 2px; background: rgba(193, 18, 31, .45); }
+.carta p { margin: 0 0 34px; }
+.carta strong { color: var(--rojo); }
+.carta-fecha { text-align: right; color: #7a7466; }
+.firma { font-size: 32px; color: var(--rojo); margin-bottom: 0 !important; }
+
+/* recuerdo de 2019 */
+.recuerdo {
+  position: relative; margin-top: 40px; padding: 34px 28px 26px;
+  background: var(--kraft); transform: rotate(2deg);
+  box-shadow: 0 14px 28px rgba(60, 40, 20, .18);
+}
+.recuerdo-titulo { font-size: 32px; margin: 0 0 6px; color: var(--rojo); }
+.recuerdo p { margin: 0; }
+
+/* etiquetas de regalo colgando */
+.proyectos { text-align: center; }
+.titulo { color: var(--verde); }
+.mecate { max-width: 1100px; height: 30px; margin: 10px auto 0; border-top: 3px solid #a3896a; border-radius: 50%; }
+.etiquetas {
+  list-style: none; padding: 0; margin: -10px auto 0; max-width: 1100px;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px;
+}
+.etiqueta {
+  position: relative; padding: 54px 20px 26px; text-align: center;
+  clip-path: polygon(50% 0, 100% 16%, 100% 100%, 0 100%, 0 16%);
+  transform-origin: top center; animation: columpio 5s ease-in-out infinite;
+  filter: drop-shadow(0 10px 14px rgba(60, 40, 20, .2));
+}
+/* huequito de la etiqueta */
+.etiqueta::before { content: ""; position: absolute; top: 20px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--papel); box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .15); }
+.etiqueta b { display: block; font: 700 30px/1.05 "Caveat", cursive; margin-bottom: 8px; }
+.etiqueta span { font-size: 16px; }
+.etiqueta:nth-child(odd) { transform: rotate(-3deg); animation-delay: .8s; }
+.etiqueta:nth-child(even) { transform: rotate(3deg); margin-top: 24px; }
+@keyframes columpio { 0%, 100% { rotate: -2deg; } 50% { rotate: 2deg; } }
+.e-roja { background: var(--rojo); color: #fff; }
+.e-verde { background: var(--verde); color: #fff; }
+.e-papel { background: #fffdf8; }
+.e-dorada { background: var(--dorado); }
+
+/* libretita con lista */
+.libreta {
+  max-width: 620px; margin: 0 auto; padding: 44px 40px 30px;
+  background: #fffdf8; border-top: 18px solid var(--verde);
+  box-shadow: 0 16px 32px rgba(60, 40, 20, .15); transform: rotate(1deg);
+}
+.libreta h2 { color: var(--verde); }
+.checklist { list-style: none; padding: 0; margin: 0 0 20px; }
+.checklist li {
+  display: flex; align-items: center; gap: 14px; padding: 10px 0;
+  font: 700 30px "Caveat", cursive; border-bottom: 1px dashed rgba(43, 42, 36, .2);
+}
+.checklist li::before {
+  content: ""; flex: none; width: 26px; height: 26px; border: 2.5px solid var(--tinta); border-radius: 5px 7px 4px 6px;
+  background: no-repeat center / 20px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 11 L8 16 L18 3' fill='none' stroke='%23c1121f' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.nota { font-size: 26px; color: var(--rojo); margin: 0; }
+
+/* sobre para donar */
+.sobre {
+  position: relative; max-width: 640px; margin: 0 auto; text-align: center;
+  padding: 50px 30px 40px; background: #fffdf8;
+  border: 10px solid transparent;
+  border-image: repeating-linear-gradient(45deg, var(--rojo) 0 14px, #fffdf8 14px 24px, var(--verde) 24px 38px, #fffdf8 38px 48px) 10;
+  box-shadow: 0 20px 40px rgba(60, 40, 20, .18);
+}
+.estampilla {
+  position: absolute; top: 18px; right: 18px; padding: 10px 12px;
+  background: var(--dorado); font: 800 14px/1.15 "Nunito", sans-serif;
+  outline: 3px dotted var(--dorado); outline-offset: 3px; transform: rotate(6deg);
+}
+.sobre-titulo { font-size: 34px; color: var(--verde); margin: 0; }
+.numero { font: 800 clamp(48px, 9vw, 78px)/1 "Nunito", sans-serif; color: var(--rojo); margin: 8px 0 22px; white-space: nowrap; letter-spacing: -.02em; }
+.mensaje { min-height: 1.6em; margin: 10px 0 0; font-size: 16px; }
+.sobre hr { border: 0; border-top: 2px dashed rgba(43, 42, 36, .2); margin: 26px 0; }
+
+/* pie */
+.pie { text-align: center; padding: 50px 16px 110px; background: var(--verde); color: #fff; }
+.pie p { margin: 4px 0; }
+.pie-gracias { font-size: clamp(38px, 5vw, 52px); color: var(--dorado); }
+.borrador { font-size: 14px; opacity: .75; }
+
+/* botón flotante de WhatsApp */
+.flotante {
+  position: fixed; right: 20px; bottom: 20px; z-index: 30;
+  width: 62px; height: 62px; border-radius: 50%;
+  display: grid; place-items: center; background: #25d366;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .25);
+}
+
+/* tablet y celular */
+@media (max-width: 900px) {
+  .menu { display: none; }
+  .hero-contenido, #carta { grid-template-columns: 1fr; }
+  .hero-contenido { gap: 40px; }
+  .flecha { display: none; }
+  .etiquetas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .recuerdo { margin-top: 0; }
+}
+@media (max-width: 520px) {
+  body { font-size: 17px; }
+  .logo { font-size: 26px; }
+  .top .btn-chico { padding: 8px 14px; }
+  .carta { padding: 30px 22px 24px 44px; font-size: 23px; }
+  .carta::before { left: 28px; }
+  .sello { left: -10px; top: -18px; width: 82px; height: 82px; font-size: 28px; }
+  .etiquetas { grid-template-columns: 1fr; max-width: 320px; }
+  .etiqueta:nth-child(even) { margin-top: 0; }
+  .libreta { padding: 36px 22px 24px; }
+}
+
+/* sin animaciones si la persona lo pidió en su teléfono */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Navidad con Andreita y Jacky</title>
+  <meta name="description" content="Desde hace 16 años Jacky y Andreita llevan Navidad a 250 niños y 250 adultos mayores de comunidades humildes. Usted puede ayudar con productos o por SINPE Móvil.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;600;800&display=swap">
+  <!-- un solo css para esta pantalla -->
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- encabezado sencillo, fijo arriba: el botón de donar siempre se ve -->
+  <header class="top">
+    <a class="logo" href="#inicio">Andreita <span>&amp;</span> Jacky</a>
+    <nav class="menu" aria-label="Secciones">
+      <a href="#carta">Nuestra carta</a>
+      <a href="#proyectos">Lo que hacemos</a>
+      <a href="#lista">Lo que ocupamos</a>
+    </nav>
+    <a class="btn btn-rojo btn-chico" href="#donar">Quiero ayudar</a>
+  </header>
+
+  <main>
+    <!-- portada con lucecitas colgando -->
+    <section class="hero" id="inicio">
+      <svg class="lucecitas" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 10 Q150 60 300 20 T600 20 T900 20 T1200 15" fill="none" stroke="#3b3a2f" stroke-width="2"/>
+        <g class="focos">
+          <ellipse cx="60" cy="38" rx="8" ry="12" fill="#e63946"/>
+          <ellipse cx="150" cy="48" rx="8" ry="12" fill="#f4c430"/>
+          <ellipse cx="240" cy="38" rx="8" ry="12" fill="#2a9d8f"/>
+          <ellipse cx="350" cy="30" rx="8" ry="12" fill="#e63946"/>
+          <ellipse cx="450" cy="40" rx="8" ry="12" fill="#f4c430"/>
+          <ellipse cx="540" cy="32" rx="8" ry="12" fill="#2a9d8f"/>
+          <ellipse cx="650" cy="32" rx="8" ry="12" fill="#e63946"/>
+          <ellipse cx="750" cy="42" rx="8" ry="12" fill="#f4c430"/>
+          <ellipse cx="850" cy="32" rx="8" ry="12" fill="#2a9d8f"/>
+          <ellipse cx="950" cy="32" rx="8" ry="12" fill="#e63946"/>
+          <ellipse cx="1050" cy="40" rx="8" ry="12" fill="#f4c430"/>
+          <ellipse cx="1150" cy="28" rx="8" ry="12" fill="#2a9d8f"/>
+        </g>
+      </svg>
+
+      <div class="hero-contenido">
+        <div class="hero-texto">
+          <p class="mano saludo">¡Hola! Somos Jacky y Andreita</p>
+          <h1>Ayúdenos a llevar Navidad a <span class="subrayado">250 niños</span> y <span class="subrayado">250 abuelitos</span></h1>
+          <p class="intro">Desde hace 16 años organizamos una actividad navideña para comunidades muy humildes. Todo sale de donaciones de gente de buen corazón, como usted.</p>
+          <div class="acciones">
+            <a class="btn btn-rojo" href="#donar">Quiero ayudar</a>
+            <a class="enlace js-whatsapp" href="#">o escríbanos por WhatsApp</a>
+          </div>
+          <!-- flechita dibujada a mano -->
+          <svg class="flecha" viewBox="0 0 120 70" aria-hidden="true"><path d="M110 8 C90 50 50 62 14 48 M14 48 l14 -12 M14 48 l18 6" fill="none" stroke="#c1121f" stroke-width="3" stroke-linecap="round"/></svg>
+        </div>
+
+        <!-- foto tipo polaroid con cinta -->
+        <figure class="polaroid">
+          <span class="cinta"></span>
+          <img src="img/jacky-andrea.jpg" alt="Jacky con gorro navideño y Andreita vestida de Santa Claus, sonriendo dentro de un carro" width="740" height="530">
+          <figcaption class="mano">Jacky y Andreita, listas para repartir alegría</figcaption>
+          <span class="sello">16<small>años</small></span>
+        </figure>
+      </div>
+    </section>
+
+    <!-- la carta con sus propias palabras -->
+    <section class="seccion" id="carta">
+      <article class="carta">
+        <p class="mano carta-fecha">Atenas, diciembre</p>
+        <p>Hola, queríamos pedirle su apoyo para una actividad navideña que realizamos desde hace 16 años para <strong>250 niños y 250 adultos mayores</strong> de comunidades muy humildes.</p>
+        <p>La actividad se realiza gracias a donaciones, por eso quisiéramos saber si podría colaborar con algún producto (confites, galletas, jugos, etc.) o con un aporte económico, según sus posibilidades.</p>
+        <p>Cualquier aporte, grande o pequeño, será de muchísima ayuda.</p>
+        <p class="mano firma">¡Gracias de corazón!<br>Jacky y Andreita</p>
+      </article>
+
+      <!-- recuerdo de años anteriores, sacado de su Facebook -->
+      <aside class="recuerdo">
+        <span class="cinta cinta-roja"></span>
+        <p class="mano recuerdo-titulo">Un recuerdo de 2019</p>
+        <p>Ese día una familia recibió bastantes alimentos, algunos útiles y hasta zapatos para 4 de los niños. <em>¡Estaban contentísimos!</em> Así, poquito a poco, vamos haciendo realidad los sueños de los chiquitos.</p>
+      </aside>
+    </section>
+
+    <!-- proyectos como etiquetas de regalo colgando de un mecate -->
+    <section class="seccion proyectos" id="proyectos">
+      <h2 class="mano titulo">Lo que hacemos durante el año</h2>
+      <div class="mecate" aria-hidden="true"></div>
+      <ul class="etiquetas">
+        <li class="etiqueta e-roja"><b>Fiesta de niños</b><span>Regalos, confites y juegos para 250 chiquitos.</span></li>
+        <li class="etiqueta e-verde"><b>Adulto mayor</b><span>Una tarde de cariño para 250 abuelitos.</span></li>
+        <li class="etiqueta e-papel"><b>Visita a precarios</b><span>Alimentos y útiles para las familias.</span></li>
+        <li class="etiqueta e-dorada"><b>Hogar de personas con discapacidad</b><span>Vamos a visitarles y compartir un rato.</span></li>
+      </ul>
+    </section>
+
+    <!-- lista de lo que se necesita, como una libretita -->
+    <section class="seccion" id="lista">
+      <div class="libreta">
+        <h2 class="mano">Lo que ocupamos este año</h2>
+        <ul class="checklist">
+          <li>Confites</li>
+          <li>Galletas</li>
+          <li>Jugos</li>
+          <li>Cualquier otra cosita para las bolsitas</li>
+        </ul>
+        <p class="nota mano">Fecha y lugar de la actividad: ¡muy pronto les contamos!</p>
+      </div>
+    </section>
+
+    <!-- cómo donar -->
+    <section class="seccion" id="donar">
+      <div class="sobre">
+        <span class="estampilla">SINPE<br>Móvil</span>
+        <p class="mano sobre-titulo">Si su aporte es económico</p>
+        <p>Puede hacerlo por SINPE Móvil al número</p>
+        <p class="numero">7294&#8209;6790</p>
+        <button class="btn btn-rojo" id="btnCopiar" type="button">Copiar número</button>
+        <p class="mensaje" id="mensajeCopiar" aria-live="polite"></p>
+        <hr>
+        <p class="mano sobre-titulo">Si prefiere donar productos</p>
+        <p>Escríbanos y coordinamos cómo hacerle llegar su donación.</p>
+        <a class="btn btn-verde js-whatsapp" href="#">Escribir por WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- pie de página -->
+  <footer class="pie">
+    <p class="mano pie-gracias">¡Feliz Navidad y gracias por ayudarnos!</p>
+    <p>Jackeline Castro y Andrea Porras · Actividades para niños y adultos mayores</p>
+    <p class="borrador">Borrador: fecha, lugar y número de WhatsApp por confirmar</p>
+  </footer>
+
+  <!-- botón flotante de WhatsApp -->
+  <a class="flotante js-whatsapp" href="#" aria-label="Escribir por WhatsApp">
+    <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg>
+  </a>
+
+  <!-- javascript en su propio archivo -->
+  <script src="js/main.js"></script>
+</body>
+</html>
